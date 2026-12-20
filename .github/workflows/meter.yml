@@ -1,0 +1,39 @@
+name: Meter native checks
+on:
+  pull_request:
+    paths: ['meter/**', 'agent_balance_meter.py', '.github/workflows/meter.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  meter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CARGO_BUILD_JOBS: "3"
+      CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+    defaults:
+      run:
+        working-directory: meter/applet
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Provision locked Linux dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libwayland-dev libxkbcommon-dev libdbus-1-dev desktop-file-utils
+          rustup toolchain install 1.94.0 --profile minimal --component clippy,rustfmt
+          cargo +1.94.0 fetch --locked --target x86_64-unknown-linux-gnu
+      - name: Test synthetic snapshots and native viewer
+        env:
+          CARGO_NET_OFFLINE: "true"
+        run: |
+          cargo +1.94.0 fmt --all -- --check
+          cargo +1.94.0 build --locked
+          cargo +1.94.0 test --locked
+          cargo +1.94.0 clippy --all-targets --locked -- -D warnings
+          desktop-file-validate io.github.paulbrav.Meter.desktop
+          git diff --exit-code

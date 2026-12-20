@@ -69,3 +69,12 @@ file and no IPv4 or IPv6 connection attempts. Desktop appearance and font
 helpers ran. No collector, provider CLI or inference worker ran. This
 demonstrates the popup and file reader on the test compositor. It does
 not certify a production COSMIC session or access controls on a real host.
+
+## COSMIC panel
+
+A separate disposable Pop!_OS 26.04 compositor and cosmic-panel 1.12.0 hosted
+the applet directly. The synthetic popup opened from its indicator and
+scrolled to all six example accounts. The panel remained usable while another
+applet was active. This verifies native panel fit with a fixed demo feed.
+The test did not enroll any accounts, read provider histories or modify
+a workstation panel.
