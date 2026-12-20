@@ -24,6 +24,7 @@ Repository = "https://github.com/paulbrav/agent-balance"
 
 [project.scripts]
 agent-balance = "agent_balance:main"
+agent-balance-meter = "agent_balance_meter:main"
 # agent-balance-tray is deliberately NOT an entry point: it needs the SYSTEM
 # python's GObject bindings (gi), which a uv-managed venv doesn't have.
 # install.sh installs it with a /usr/bin/python3 shebang instead.
@@ -33,7 +34,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-only-include = ["agent_balance.py", "agent_balance_tray.py"]
+only-include = ["agent_balance.py", "agent_balance_tray.py", "agent_balance_meter.py"]
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.14", "ty"]
@@ -49,7 +50,7 @@ target-version = "py311"
 select = ["E", "F", "W", "I", "UP", "B"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["agent_balance", "sim"]
+known-first-party = ["agent_balance", "agent_balance_meter", "meter", "sim"]
 
 [tool.ruff.lint.per-file-ignores]
 # gi.require_version must run before the gi.repository imports.

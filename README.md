@@ -33,6 +33,9 @@ agent-balance: swapped alt1 -> alt2 (you+2@example.com) — 5h 0%, 7d 18% [5h at
 Linux only (macOS keeps Claude credentials in the Keychain; hot-swapping
 there is unimplemented). Python 3.11+, stdlib only.
 
+For an anonymous read-only panel feed, see [Meter v1](meter/README.md).
+It projects supplied cached observations offline and leaves account routing unchanged.
+
 ## How it works
 
 ```
