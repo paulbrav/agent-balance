@@ -80,7 +80,7 @@ def test_project_status_contract_without_names_ids_or_fleet_signals():
     assert row["label"] == "Account 01"
     assert row["plan"] == "unknown"
     assert row["routing"] == []
-    assert [w["remaining_pct"] for w in row["windows"]] == [100, 0]
+    assert [w["remaining_pct"] for w in row["windows"]] == [None, 0]
 
 
 @pytest.mark.parametrize(
@@ -240,7 +240,8 @@ def cli(raw):
         (b"", 1, "offline"),
         (b"private sentinel", 2, "unknown"),
         (b'{"source":"connected","accounts":[],"accounts":[]}', 2, "unknown"),
-        (b"x" * (meter.MAX_BYTES + 1), 2, "unknown"),
+        pytest.param(b"x" * (meter.MAX_BYTES + 1), 2, "unknown", id="oversized"),
+        pytest.param(b" " * (meter.MAX_BYTES + 1), 2, "unknown", id="large-spaces"),
         (
             b'{"source":"connected","accounts":[{"provider":"private sentinel"}]}',
             2,

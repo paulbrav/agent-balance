@@ -49,8 +49,9 @@ when interpreting individual quotas. A rate-limited probe provides no evidence
 that a quota is exhausted.
 
 Claude cache and status conversion are exercised against the actual serializers
-with synthetic objects. Legacy collection can flatten absent windows to zero
-utilization and an unknown reset, so that combination stays unknown. An expired
+with synthetic objects. Legacy collection can flatten absent utilization to zero
+even when a reset exists. Treat any legacy zero used as unknown. Normalized
+observations may report a genuine measured zero. An expired
 or absent login yields `auth_failed`. A limited probe yields `rate_limited`.
 Other errors stay `unknown`. Only an explicit disconnected observation or
 absent input establishes offline status.

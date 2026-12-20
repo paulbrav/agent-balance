@@ -40,9 +40,12 @@ def _percent(value: object) -> float | None:
 def _rows(value: object) -> list[dict]:
     if not isinstance(value, list) or len(value) > 128:
         raise ValueError
-    if any(not isinstance(v, dict) for v in value):
-        raise ValueError
-    return value
+    rows: list[dict] = []
+    for item in value:
+        if not isinstance(item, dict):
+            raise ValueError
+        rows.append(item)
+    return rows
 
 
 def _legacy(row: dict) -> dict:
@@ -59,11 +62,11 @@ def _legacy(row: dict) -> dict:
     for key, reset, duration in (("five", "r5", 18000), ("seven", "r7", 604800)):
         used = usage.get(key)
         at = usage.get(reset)
-        # Legacy collection flattens an absent window to 0 used, 0 reset.
+        # A missing utilization is flattened to zero even with a reset time.
         # Only an independently present window can establish full capacity.
         if at == 0:
             at = None
-        if at is None and used == 0:
+        if used == 0:
             used = None
         windows.append(
             dict(
@@ -233,7 +236,7 @@ def main() -> int:
         code = 0
     except (TypeError, ValueError, RecursionError):
         # Never forward parser errors, raw account data or a fabricated zero.
-        offline = not data.strip()
+        offline = len(data) <= MAX_BYTES and not data.strip()
         result = snapshot(
             {"source": "offline" if offline else "unknown", "accounts": []},
             kind="observations",
