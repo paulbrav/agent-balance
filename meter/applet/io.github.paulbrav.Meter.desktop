@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Meter
+Comment=Read-only subscription capacity and routing status
+Type=Application
+Exec=cosmic-applet-meter
+Icon=utilities-system-monitor
+Categories=Utility;
+NoDisplay=true
+Terminal=false
+X-CosmicApplet=true
