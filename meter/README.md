@@ -15,6 +15,8 @@ the panel's access. Never pass a token, login file, proxy configuration or
 history to the adapter. A separate file or process on the same user account
 alone cannot enforce OS isolation.
 
+The optional [COSMIC applet](applet/README.md) renders these snapshots with a quiet panel indicator. Its synthetic preview works without a collector.
+
 ## Try a synthetic example
 
 From the repository root run
